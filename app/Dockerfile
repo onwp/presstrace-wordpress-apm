@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Exact version and digest, so every build uses the same base image. Dependabot proposes updates.
-FROM node:24.22.0-alpine3.24@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS build
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
@@ -10,7 +10,7 @@ COPY tsconfig.json vite.config.ts ./
 COPY src ./src
 RUN pnpm run build
 
-FROM node:24.22.0-alpine3.24@sha256:44fce696f38ba8c987c4db89954051000bbd05ffd8d8659ba15ed4a8602e937f AS runtime
+FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
 LABEL org.opencontainers.image.title="PressTrace" \
       org.opencontainers.image.description="Self-hosted APM app for WordPress: ingest API and dashboard." \
       org.opencontainers.image.source="https://github.com/onwp/presstrace-wordpress-apm" \
